@@ -16,4 +16,22 @@ function getComputerChoice() {
 
 }
 
-console.log(`Computer chose: ${getComputerChoice()}!`);
+function getHumanChoice() {
+
+    let humanChoice = prompt("Choose rock, paper or scissors");
+
+    if (humanChoice === ROCK) {
+        return ROCK;
+    } else if (humanChoice === PAPER) {
+        return PAPER;
+    } else {
+        return SCISSORS;
+    }
+
+}
+
+for (let i = 0; i < 3; i++) {
+    console.log(`ROUND ${i + 1}`);
+    console.log(`Computer chose: ${getComputerChoice()}!`);
+    console.log(`Human chose: ${getHumanChoice()}`);
+}
