@@ -2,9 +2,6 @@ const ROCK = "rock";
 const PAPER = "paper";
 const SCISSORS = "scissors";
 
-let humanScore = 0;
-let computerScore = 0;
-
 function getComputerChoice() {
 
     let randomNumber = Math.random().toFixed(2);
@@ -37,17 +34,40 @@ function playRound(humanChoice, computerChoice) {
 
     if (humanChoice === computerChoice) {
         console.log(`Tie! You both chose ${humanChoice}`);
+        return "Tie";
     } else if (humanChoice === ROCK && computerChoice === SCISSORS || humanChoice === PAPER && computerChoice === ROCK || humanChoice === SCISSORS && computerChoice === PAPER) {
         console.log(`You win! ${humanChoice} beats ${computerChoice}`);
-        humanScore++;
+        return "Human";
     } else {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-        computerScore++;
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);;
+        return "Computer";
     }
 
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+function playGame() {
 
-playRound(humanSelection, computerSelection);
+    let humanScore = 0;
+    let computerScore = 0;  
+
+    for (let i = 0; i < 5; i++) {
+        let roundWinner = playRound(getHumanChoice(), getComputerChoice());
+
+        if (roundWinner === "Human") {
+            humanScore++;
+        } else if (roundWinner === "Computer") {
+            computerScore++;
+        }
+    }
+
+    if (humanScore > computerScore) {
+        console.log(`You win! You scored ${humanScore} points against the computer's ${computerScore} points`);
+    } else if (humanScore < computerScore) {
+        console.log(`You lose! You scored ${humanScore} points against the computer's ${computerScore} points`);
+    } else {
+        console.log(`Tie! You both scored ${humanScore} points`);
+    }
+
+}
+
+playGame();
