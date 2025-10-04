@@ -35,11 +35,12 @@ function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
         console.log(`Tie! You both chose ${humanChoice}`);
         return "Tie";
-    } else if (humanChoice === ROCK && computerChoice === SCISSORS || humanChoice === PAPER && computerChoice === ROCK || humanChoice === SCISSORS && computerChoice === PAPER) {
+    } else if (humanChoice === ROCK && computerChoice === SCISSORS || humanChoice === PAPER && computerChoice === ROCK || 
+                humanChoice === SCISSORS && computerChoice === PAPER) {
         console.log(`You win! ${humanChoice} beats ${computerChoice}`);
         return "Human";
     } else {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);;
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
         return "Computer";
     }
 
