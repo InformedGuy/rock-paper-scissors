@@ -4,14 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
         <p>ROCK PAPER SCISSORS</p>
     </header>
     <main>
-        <div id="round-winner"></div>
-        <div id="score-board"></div>
+        <div id="round-winner">First to score 5 points wins the game</div>
+        <div id="score-board">
+            <div id="wins">Wins: 0</div>
+            <div id="draws">Draws: 0</div>
+            <div id="losses">Losses: 0</div>
+        </div>
         <div id="player-selection">
             <button id="rock-button">ROCK</button>
             <button id="paper-button">PAPER</button>

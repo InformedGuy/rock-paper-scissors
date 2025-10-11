@@ -30,15 +30,13 @@ scissorsButton.addEventListener("click", () => {
     }
 });
 
-const scoreBoard = document.getElementById("score-board");
-
-let playerScoreBoard = document.createElement("div");
-let computerScoreBoard = document.createElement("div");
-
-scoreBoard.append(playerScoreBoard, computerScoreBoard);
+let wins = document.getElementById("wins");
+let losses = document.getElementById("losses");
+let draws = document.getElementById("draws");
 
 let playerPoints = 0;
 let computerPoints = 0;
+let ties = 0;
 
 const roundWinner = document.getElementById("round-winner");
 
@@ -60,17 +58,22 @@ function playRound(humanChoice, computerChoice) {
 
     if (humanChoice === computerChoice) {
         roundWinner.textContent = `Tie! You both chose ${humanChoice}`;
+        ties++;
+        draws.textContent = `Draws: ${ties}`;
     } else if (humanChoice === ROCK && computerChoice === SCISSORS || humanChoice === PAPER && computerChoice === ROCK || 
                 humanChoice === SCISSORS && computerChoice === PAPER) {
         roundWinner.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
         playerPoints++;
+        wins.textContent = `Wins: ${playerPoints}`;
     } else {
         roundWinner.textContent = `You lose! ${computerChoice} beats ${humanChoice}`;
         computerPoints++;
+        losses.textContent = `Losses: ${computerPoints}`;
     }
 
-    playerScoreBoard.textContent = playerPoints;
-    computerScoreBoard.textContent = computerPoints;
+    if (isGameOver()) {
+        showWinner();
+    }
 
 }
 
@@ -81,7 +84,7 @@ function isGameOver() {
 function showWinner() {
     if (playerPoints === 5) {
         alert("You won!");
-    } else {
+    } else if (computerPoints === 5) {
         alert("You lost!");
     }
 }

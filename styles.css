@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    font-size: 20px;
+}
+
+header {
+    background-color: #1F2937;
+    padding: 20px 30px;
+    margin-bottom: 15px;
+}
+
+header p {
+    color: yellow;
+    font-size: 28px;
+    text-align: center;
+}
+
+#wins {
+    background-color: rgb(4, 241, 4);
+}
+
+#draws {
+    background-color: rgb(0, 132, 255);
+}
+
+#losses {
+    background-color: rgb(255, 0, 0);
+}
+
+#wins,
+#draws,
+#losses {
+    padding: 10px 15px;
+    text-align: center;
+    margin: 20px;
+    max-width: 150px;
+}
+
+#score-board {
+    display: flex;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+button {
+    padding: 5px 8px;
+    margin: 0 10px;
+    background-color: #1F2937;
+    color: yellow;
+    border-radius: 4px;
+}
